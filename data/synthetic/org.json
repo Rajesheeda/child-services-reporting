@@ -1,0 +1,121 @@
+[
+  {
+    "person_id": "pd-01",
+    "role": "district_officer",
+    "label": "Project Director, Women Development & Child Welfare (synthetic district office)",
+    "supervisor_id": null,
+    "centre_code": null
+  },
+  {
+    "person_id": "cdpo-01",
+    "role": "cdpo",
+    "label": "Child Development Project Officer, ICDS Project A (synthetic)",
+    "supervisor_id": "pd-01",
+    "centre_code": null
+  },
+  {
+    "person_id": "sup-01",
+    "role": "supervisor",
+    "label": "ICDS Supervisor, Sector 1 (synthetic)",
+    "supervisor_id": "cdpo-01",
+    "centre_code": null
+  },
+  {
+    "person_id": "aww-01",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-01 (synthetic)",
+    "supervisor_id": "sup-01",
+    "centre_code": "AWC-KR-01"
+  },
+  {
+    "person_id": "aww-02",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-02 (synthetic)",
+    "supervisor_id": "sup-01",
+    "centre_code": "AWC-KR-02"
+  },
+  {
+    "person_id": "aww-03",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-03 (synthetic)",
+    "supervisor_id": "sup-01",
+    "centre_code": "AWC-KR-03"
+  },
+  {
+    "person_id": "aww-04",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-04 (synthetic)",
+    "supervisor_id": "sup-01",
+    "centre_code": "AWC-KR-04"
+  },
+  {
+    "person_id": "sup-02",
+    "role": "supervisor",
+    "label": "ICDS Supervisor, Sector 2 (synthetic)",
+    "supervisor_id": "cdpo-01",
+    "centre_code": null
+  },
+  {
+    "person_id": "aww-05",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-05 (synthetic)",
+    "supervisor_id": "sup-02",
+    "centre_code": "AWC-KR-05"
+  },
+  {
+    "person_id": "aww-06",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-06 (synthetic)",
+    "supervisor_id": "sup-02",
+    "centre_code": "AWC-KR-06"
+  },
+  {
+    "person_id": "aww-07",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-07 (synthetic)",
+    "supervisor_id": "sup-02",
+    "centre_code": "AWC-KR-07"
+  },
+  {
+    "person_id": "aww-08",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-08 (synthetic)",
+    "supervisor_id": "sup-02",
+    "centre_code": "AWC-KR-08"
+  },
+  {
+    "person_id": "sup-03",
+    "role": "supervisor",
+    "label": "ICDS Supervisor, Sector 3 (synthetic)",
+    "supervisor_id": "cdpo-01",
+    "centre_code": null
+  },
+  {
+    "person_id": "aww-09",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-09 (synthetic)",
+    "supervisor_id": "sup-03",
+    "centre_code": "AWC-KR-09"
+  },
+  {
+    "person_id": "aww-10",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-10 (synthetic)",
+    "supervisor_id": "sup-03",
+    "centre_code": "AWC-KR-10"
+  },
+  {
+    "person_id": "aww-11",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-11 (synthetic)",
+    "supervisor_id": "sup-03",
+    "centre_code": "AWC-KR-11"
+  },
+  {
+    "person_id": "aww-12",
+    "role": "anganwadi_worker",
+    "label": "Anganwadi worker, centre AWC-KR-12 (synthetic)",
+    "supervisor_id": "sup-03",
+    "centre_code": "AWC-KR-12"
+  }
+]

@@ -6,11 +6,11 @@
   "written_by": "sup-0002",
   "written_for": "cdpo-0001",
   "lines": [
-    { "text": "One child at AWC-EX-014 flagged SAM (MUAC 112 mm); referred to PHC.", "severity": "risk", "source_report_ids": ["rpt-000101"] },
-    { "text": "Take-home ration stock-out at AWC-EX-014 since the 12 Dec supply ran out; 31 mothers waiting.", "severity": "blocker", "source_report_ids": ["rpt-000102"] },
-    { "text": "AWC-EX-022: weighing scale broken since 28 Dec, growth monitoring stopped; attendance 17/40 because of rain.", "severity": "blocker", "source_report_ids": ["rpt-000103", "rpt-000104"] }
+    { "text": "One child at AWC-KR-03 flagged SAM (MUAC 112 mm); referred to PHC.", "severity": "risk", "source_report_ids": ["rpt-000101"] },
+    { "text": "Take-home ration stock-out at AWC-KR-03 since the 12 Dec supply ran out; 31 mothers waiting.", "severity": "blocker", "source_report_ids": ["rpt-000102"] },
+    { "text": "AWC-KR-06: weighing scale broken since 28 Dec, growth monitoring stopped; attendance 17/40 because of rain.", "severity": "blocker", "source_report_ids": ["rpt-000103", "rpt-000104"] }
   ],
   "open_questions": [
-    { "question": "When is the next take-home ration supply due for AWC-EX-014?", "asked_to": "cdpo-0001", "due_at": "2027-01-07T10:00:00+05:30", "overdue": false }
+    { "question": "When is the next take-home ration supply due for AWC-KR-03?", "asked_to": "cdpo-0001", "due_at": "2027-01-07T10:00:00+05:30", "overdue": false }
   ]
 }

@@ -3,11 +3,26 @@
   "report_id": "rpt-000103",
   "report_type": "attendance",
   "reported_at": "2027-01-05T12:00:00+05:30",
-  "reporter": { "reporter_id": "aww-0009", "role": "anganwadi_worker", "supervisor_id": "sup-0002" },
-  "location": { "centre_code": "AWC-EX-022", "district": "Example District" },
-  "original_text": "आज 40 में से 17 बच्चे आए। बारिश की वजह से रास्ता बंद है।",
-  "language": "hi",
+  "reporter": {
+    "reporter_id": "aww-0009",
+    "role": "anganwadi_worker",
+    "supervisor_id": "sup-0002"
+  },
+  "location": {
+    "centre_code": "AWC-KR-06",
+    "project": "ICDS Project A (synthetic)",
+    "mandal": "Synthetic Mandal",
+    "district": "Krishna",
+    "state": "Andhra Pradesh"
+  },
+  "original_text": "ఈరోజు 40 మందిలో 17 మంది పిల్లలు మాత్రమే వచ్చారు. వర్షం వల్ల రోడ్డు బురదగా ఉంది.",
+  "language": "te",
   "input_mode": "voice",
   "severity": "issue",
-  "data": { "date": "2027-01-05", "enrolled": 40, "present": 17, "low_attendance_reason": "rain_or_flood" }
+  "data": {
+    "date": "2027-01-05",
+    "enrolled": 40,
+    "present": 17,
+    "low_attendance_reason": "rain_or_flood"
+  }
 }
