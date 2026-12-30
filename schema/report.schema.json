@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hierachai:child-services-reporting:report:0.1",
+  "title": "Child services frontline report",
+  "description": "One report from a frontline worker (anganwadi worker, teacher) or supervisor. Contains no child names or ID numbers.",
+  "type": "object",
+  "required": ["schema_version", "report_id", "report_type", "reported_at", "reporter", "location", "original_text", "language", "severity", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "report_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{6,64}$" },
+    "report_type": { "enum": ["growth_flag", "ration_stock", "attendance", "infrastructure"] },
+    "reported_at": { "type": "string", "format": "date-time" },
+    "reporter": {
+      "type": "object",
+      "required": ["reporter_id", "role", "supervisor_id"],
+      "additionalProperties": false,
+      "properties": {
+        "reporter_id": { "type": "string", "description": "Pseudonymous ID; the mapping to a real person stays with the department." },
+        "role": { "enum": ["anganwadi_worker", "anganwadi_helper", "supervisor", "cdpo", "teacher", "headmaster", "mandal_officer", "district_officer"] },
+        "supervisor_id": { "type": ["string", "null"], "description": "reporter_id of the next level up; null at the top of the chain." }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": ["centre_code", "district"],
+      "additionalProperties": false,
+      "properties": {
+        "centre_code": { "type": "string", "description": "Anganwadi centre or school code." },
+        "project": { "type": "string", "description": "ICDS project or education block." },
+        "mandal": { "type": "string" },
+        "district": { "type": "string" },
+        "state": { "type": "string" }
+      }
+    },
+    "original_text": { "type": "string", "minLength": 1, "description": "The reporter's own words, in the language given." },
+    "language": { "enum": ["te", "hi", "en", "ta", "kn"] },
+    "input_mode": { "enum": ["typed", "voice"], "default": "typed" },
+    "severity": { "enum": ["info", "issue", "blocker", "risk"] },
+    "data": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "report_type": { "const": "growth_flag" } } },
+      "then": { "properties": { "data": { "$ref": "#/$defs/growth_flag" } } }
+    },
+    {
+      "if": { "properties": { "report_type": { "const": "ration_stock" } } },
+      "then": { "properties": { "data": { "$ref": "#/$defs/ration_stock" } } }
+    },
+    {
+      "if": { "properties": { "report_type": { "const": "attendance" } } },
+      "then": { "properties": { "data": { "$ref": "#/$defs/attendance" } } }
+    },
+    {
+      "if": { "properties": { "report_type": { "const": "infrastructure" } } },
+      "then": { "properties": { "data": { "$ref": "#/$defs/infrastructure" } } }
+    }
+  ],
+  "$defs": {
+    "growth_flag": {
+      "type": "object",
+      "required": ["child_code", "age_months", "status", "action_taken"],
+      "additionalProperties": false,
+      "properties": {
+        "child_code": { "type": "string", "description": "Centre-local code only; never a name or Aadhaar number." },
+        "age_months": { "type": "integer", "minimum": 0, "maximum": 72 },
+        "sex": { "enum": ["f", "m", "other", "unknown"] },
+        "weight_kg": { "type": "number", "minimum": 0, "maximum": 40 },
+        "height_cm": { "type": "number", "minimum": 30, "maximum": 130 },
+        "muac_mm": { "type": "number", "minimum": 50, "maximum": 250 },
+        "status": { "enum": ["sam", "mam", "underweight", "stunting_risk", "normal_recheck"] },
+        "action_taken": { "enum": ["none_yet", "counselled_parent", "referred_phc", "referred_nrc", "supplementary_food_started"] }
+      }
+    },
+    "ration_stock": {
+      "type": "object",
+      "required": ["item", "stock_qty", "unit", "days_of_cover"],
+      "additionalProperties": false,
+      "properties": {
+        "item": { "enum": ["take_home_ration", "rice", "dal", "oil", "eggs", "milk", "other"] },
+        "item_other": { "type": "string" },
+        "stock_qty": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["kg", "packets", "litres", "pieces"] },
+        "days_of_cover": { "type": "number", "minimum": 0 },
+        "stock_out": { "type": "boolean", "default": false },
+        "last_supply_date": { "type": "string", "format": "date" }
+      }
+    },
+    "attendance": {
+      "type": "object",
+      "required": ["date", "enrolled", "present"],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "enrolled": { "type": "integer", "minimum": 0 },
+        "present": { "type": "integer", "minimum": 0 },
+        "low_attendance_reason": { "enum": ["none", "rain_or_flood", "festival", "illness", "migration", "centre_closed", "other"] }
+      }
+    },
+    "infrastructure": {
+      "type": "object",
+      "required": ["category", "since_date", "usable"],
+      "additionalProperties": false,
+      "properties": {
+        "category": { "enum": ["building", "roof_leak", "drinking_water", "toilet", "electricity", "kitchen", "weighing_scale", "growth_chart", "other"] },
+        "since_date": { "type": "string", "format": "date" },
+        "usable": { "type": "boolean", "description": "Can the centre still run normally?" },
+        "reported_to_department": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}

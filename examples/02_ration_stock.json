@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1",
+  "report_id": "rpt-000102",
+  "report_type": "ration_stock",
+  "reported_at": "2027-01-05T11:05:00+05:30",
+  "reporter": { "reporter_id": "aww-0007", "role": "anganwadi_worker", "supervisor_id": "sup-0002" },
+  "location": { "centre_code": "AWC-EX-014", "project": "Example Project", "district": "Example District" },
+  "original_text": "Take-home ration packets are finished. Last supply came on 12 December. 31 mothers are waiting.",
+  "language": "en",
+  "input_mode": "typed",
+  "severity": "blocker",
+  "data": { "item": "take_home_ration", "stock_qty": 0, "unit": "packets", "days_of_cover": 0, "stock_out": true, "last_supply_date": "2026-12-12" }
+}
